@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: my-springboot-app
+
+  profiles:
+    active: local   # default profile, override with --spring.profiles.active
+
+server:
+  port: 8080
+  servlet:
+    context-path: /npc   # base path for all APIs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}

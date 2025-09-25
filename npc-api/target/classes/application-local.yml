@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://34.14.206.19:5432/npc_central
+    driver-class-name: org.postgresql.Driver
+    username: npc_admin
+    password: v&KAmxHA`k%22HJg
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      idle-timeout: 5000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: update   
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql: INFO

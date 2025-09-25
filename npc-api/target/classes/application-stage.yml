@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://34.47.154.176:5432/dbms_stage
+    driver-class-name: org.postgresql.Driver
+    username: gcpuser
+    password: Shaik_abdullah_1@
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8082
+  servlet:
+    context-path: /api/stage
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
